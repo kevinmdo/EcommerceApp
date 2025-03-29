@@ -57,7 +57,7 @@ namespace EcommerceApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ProductId,CategoryId,ProductName,ProductDate,Price,Description")] Product product)
+        public async Task<IActionResult> Create([Bind("ProductId,CategoryId,ProductName,ProductDate,Price,Description,ImageName")] Product product)
         {
             if (ModelState.IsValid)
             {
@@ -91,7 +91,7 @@ namespace EcommerceApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ProductId,CategoryId,ProductName,ProductDate,Price,Description")] Product product)
+        public async Task<IActionResult> Edit(int id, [Bind("ProductId,CategoryId,ProductName,ProductDate,Price,Description,ImageName")] Product product)
         {
             if (id != product.ProductId)
             {
