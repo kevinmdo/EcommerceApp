@@ -36,7 +36,7 @@
     </thead>
     <tbody>
 @foreach (var item in Model) {
-        var imagePath = "~/images/" + item.ImageName;
+        string imagePath = "~/images/" + item.ImageName;
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.Category.CategoryName)
