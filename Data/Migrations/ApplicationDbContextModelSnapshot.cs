@@ -37,6 +37,23 @@ namespace EcommerceApp.Data.Migrations
                     b.HasKey("CategoryId");
 
                     b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            CategoryId = 1,
+                            CategoryName = "Board Games"
+                        },
+                        new
+                        {
+                            CategoryId = 2,
+                            CategoryName = "Card Games"
+                        },
+                        new
+                        {
+                            CategoryId = 3,
+                            CategoryName = "Puzzles"
+                        });
                 });
 
             modelBuilder.Entity("EcommerceApp.Models.Order", b =>
@@ -119,6 +136,38 @@ namespace EcommerceApp.Data.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
+
+                    b.HasData(
+                        new
+                        {
+                            ProductId = 1,
+                            CategoryId = 1,
+                            Description = "It’s a Family Game Night staple! Players buy, sell, dream, and scheme their way to riches with the Monopoly board game!",
+                            ImageName = "monopoly.webp",
+                            Price = 20m,
+                            ProductDate = new DateTime(2025, 3, 29, 14, 1, 41, 311, DateTimeKind.Local).AddTicks(5103),
+                            ProductName = "Monopoly"
+                        },
+                        new
+                        {
+                            ProductId = 2,
+                            CategoryId = 2,
+                            Description = "UNO is the classic and beloved card game that’s easy to pick up and impossible to put down!",
+                            ImageName = "uno.webp",
+                            Price = 5.99m,
+                            ProductDate = new DateTime(2025, 3, 29, 14, 1, 41, 311, DateTimeKind.Local).AddTicks(5136),
+                            ProductName = "Uno"
+                        },
+                        new
+                        {
+                            ProductId = 3,
+                            CategoryId = 3,
+                            Description = "In this 1000-piece challenge, vibrant hues dance across each piece, creating a mesmerizing mandala that captivates and delights.",
+                            ImageName = "mirage.webp",
+                            Price = 15.25m,
+                            ProductDate = new DateTime(2025, 3, 29, 14, 1, 41, 311, DateTimeKind.Local).AddTicks(5143),
+                            ProductName = "Rainbow Mandala Mirage - 1000 Piece Jigsaw Puzzle"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

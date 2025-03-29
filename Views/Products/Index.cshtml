@@ -27,14 +27,16 @@
             <th>
                 @Html.DisplayNameFor(model => model.Description)
             </th>
-            <th>
+            @* <th>
                 @Html.DisplayNameFor(model => model.ImageName)
-            </th>
+            </th> *@
+            <th>Image</th>
             <th></th>
         </tr>
     </thead>
     <tbody>
 @foreach (var item in Model) {
+        var imagePath = "~/images/" + item.ImageName;
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.Category.CategoryName)
@@ -51,8 +53,11 @@
             <td>
                 @Html.DisplayFor(modelItem => item.Description)
             </td>
+             @* <td>
+                 @Html.DisplayFor(modelItem => item.ImageName)
+             </td> *@
             <td>
-                @Html.DisplayFor(modelItem => item.ImageName)
+                <img src="@imagePath" width="60" asp-append-version />
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.ProductId">Edit</a> |
