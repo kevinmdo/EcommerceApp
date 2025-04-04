@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using EcommerceApp.Data;
 using EcommerceApp.Models;
+using Humanizer;
 
 namespace EcommerceApp.Controllers
 {
@@ -20,10 +21,31 @@ namespace EcommerceApp.Controllers
         }
 
         // GET: Products
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(ProductViewModel productVM)
         {
-            var applicationDbContext = _context.Products.Include(p => p.Category);
-            return View(await applicationDbContext.ToListAsync());
+            IQueryable<Product> products = _context.Products.Include(p => p.Category);
+            var categories = new SelectList(_context.Categories, "CategoryId", "CategoryName");
+            
+            if (productVM.SearchString != null)
+            {
+                products = products.Where(p => p.ProductName.Contains(productVM.SearchString));
+            }
+            if (productVM.CategoryId != null)
+            {
+                products = products.Where(p => p.CategoryId == productVM.CategoryId);
+            }
+            if (productVM.MinPrice != null)
+            {
+                products = products.Where(p => p.Price >= productVM.MinPrice);
+            }
+            if (productVM.MaxPrice != null)
+            {
+                products = products.Where(p => p.Price <= productVM.MaxPrice);
+            }
+
+            productVM.Products = await products.ToListAsync();
+            productVM.Categories = categories;
+            return View(productVM);
         }
 
         // GET: Products/Details/5

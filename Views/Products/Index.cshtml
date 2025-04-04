@@ -1,4 +1,4 @@
-﻿@model IEnumerable<EcommerceApp.Models.Product>
+﻿@model ProductViewModel
 
 @{
     ViewData["Title"] = "Index";
@@ -9,23 +9,49 @@
 <p>
     <a asp-action="Create">Create New</a>
 </p>
+
+<form class="row">
+    <div class="col-md-2">
+        <label asp-for="CategoryId" class="form-label">Category</label>
+        <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+            <option value="">Choose a category</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label asp-for="MinPrice" class="form-label">Min Price</label>
+        <input asp-for="MinPrice" type="number" step="any" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label asp-for="MaxPrice" class="form-label">Max Price</label>
+        <input asp-for="MaxPrice" type="number" step="any" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <label asp-for="SearchString" class="form-label">Product Name</label>
+        <input asp-for="SearchString" class="form-control" />
+    </div>
+    <div class="col-md-2 align-self-end">
+        <input type="submit" value="Filter" class="btn btn-primary me-3" />
+        <a asp-action="Index" class="btn btn-secondary">Clear Filters</a>
+    </div>
+</form>
+
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Category)
+                @Html.DisplayNameFor(model => model.Products[0].Category)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ProductName)
+                @Html.DisplayNameFor(model => model.Products[0].ProductName)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ProductDate)
+                @Html.DisplayNameFor(model => model.Products[0].ProductDate)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Price)
+                @Html.DisplayNameFor(model => model.Products[0].Price)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Description)
+                @Html.DisplayNameFor(model => model.Products[0].Description)
             </th>
             @* <th>
                 @Html.DisplayNameFor(model => model.ImageName)
@@ -35,7 +61,7 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
+@foreach (var item in Model.Products) {
         string imagePath = "~/images/" + item.ImageName;
         <tr>
             <td>
