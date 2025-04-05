@@ -2,7 +2,6 @@
 
 @{
     ViewData["Title"] = "Details";
-    string imagePath = "~/images/" + Model.ImageName;
 }
 
 <h1>Details</h1>
@@ -48,7 +47,7 @@
             @Html.DisplayFor(model => model.ImageName)
         </dd> *@
         <dd class= "col-sm-10">
-            <img src="@imagePath" width="60" asp-append-version />
+            <img src="@Model.ImagePath" width="60" asp-append-version />
         </dd>
     </dl>
 </div>

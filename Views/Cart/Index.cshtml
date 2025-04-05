@@ -15,7 +15,6 @@
     <tbody>
         @foreach (var cartItem in Model.CartItems)
         {
-            string imagePath = "~/images/" + cartItem.Product.ImageName;
             <tr>
                 <td class="text-left">@cartItem.Product.ProductName</td>
                 <td class="text-center">
@@ -23,7 +22,7 @@
                 </td>
                 <td class="text-right">@cartItem.Product.Price.ToString("c")</td>
                 <td>
-                    <img src="@imagePath" width="60" asp-append-version />
+                    <img src="@cartItem.Product.ImagePath" width="60" asp-append-version />
                 </td>
                 <td>
                     <a asp-action="RemoveCartItem" asp-route-id="@cartItem.Product.ProductId">Remove</a>
