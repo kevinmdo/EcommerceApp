@@ -38,6 +38,16 @@ namespace EcommerceApp.Controllers
             return View("Index", cart);
         }
 
+        public IActionResult SubtractQuantity(int id)
+        {
+            Product product = _context.Products.FirstOrDefault(p => p.ProductId == id);
+            Cart cart = GetCart();
+            cart.UpdateQuantity(product, -1);
+            SaveCart(cart);
+
+            return View("Index", cart);
+        }
+
         public Cart GetCart() => HttpContext.Session.Get<Cart>("cart") ?? new Cart();
 
         public void SaveCart(Cart cart) => HttpContext.Session.Set<Cart>("cart", cart);

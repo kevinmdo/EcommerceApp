@@ -18,6 +18,16 @@
 
         public void RemoveCartItem(Product product) => CartItems.RemoveAll(c => c.Product.ProductId == product.ProductId);
 
+        public void UpdateQuantity(Product product, int quantity)
+        {
+            CartItem cartItem = CartItems.FirstOrDefault(c => c.Product.ProductId == product.ProductId);
+            int updatedQuantity = cartItem.Quantity + quantity;
+            if (updatedQuantity > 0)
+            {
+                cartItem.Quantity = updatedQuantity;
+            }
+        }
+
         public decimal CalculateTotal() => CartItems.Sum(c => c.Product.Price * c.Quantity);
     }
 

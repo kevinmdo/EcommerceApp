@@ -18,7 +18,9 @@
             <tr>
                 <td class="text-left">@cartItem.Product.ProductName</td>
                 <td class="text-center">
+                    <a asp-action="SubtractQuantity" asp-route-id="@cartItem.Product.ProductId" class="btn btn-primary btn-sm">-</a>
                     @cartItem.Quantity
+                    <a asp-action="AddCartItem" asp-route-id="@cartItem.Product.ProductId" class="btn btn-primary btn-sm">+</a>
                 </td>
                 <td class="text-right">@cartItem.Product.Price.ToString("c")</td>
                 <td>
