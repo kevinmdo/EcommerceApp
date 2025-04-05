@@ -88,7 +88,8 @@
             <td>
                 <a asp-action="Edit" asp-route-id="@item.ProductId">Edit</a> |
                 <a asp-action="Details" asp-route-id="@item.ProductId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ProductId">Delete</a>
+                <a asp-action="Delete" asp-route-id="@item.ProductId">Delete</a> |
+                <a asp-controller="Cart" asp-action="AddCartItem" asp-route-id="@item.ProductId">Add to Cart</a>
             </td>
         </tr>
 }

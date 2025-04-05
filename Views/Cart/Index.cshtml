@@ -1,0 +1,36 @@
+﻿@model Cart
+
+<h1>Cart</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th></th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cartItem in Model.CartItems)
+        {
+            string imagePath = "~/images/" + cartItem.Product.ImageName;
+            <tr>
+                <td class="text-left">@cartItem.Product.ProductName</td>
+                <td class="text-center">
+                    @cartItem.Quantity
+                </td>
+                <td class="text-right">@cartItem.Product.Price.ToString("c")</td>
+                <td>
+                    <img src="@imagePath" width="60" asp-append-version />
+                </td>
+                <td>
+                    <a asp-action="RemoveCartItem" asp-route-id="@cartItem.Product.ProductId">Remove</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>Order Total: @Model.CalculateTotal().ToString("c")</p>
