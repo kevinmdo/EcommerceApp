@@ -1,4 +1,6 @@
-﻿namespace EcommerceApp.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace EcommerceApp.Models
 {
     public class OrderDetail
     {
@@ -11,5 +13,7 @@
         public Product? Product { get; set; }
 
         public int Quantity { get; set; }
+        [DisplayFormat(DataFormatString = "{0:C}")]
+        public decimal Price { get; set; }
     }
 }

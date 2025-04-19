@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
 namespace EcommerceApp.Models
 {
@@ -10,5 +11,9 @@ namespace EcommerceApp.Models
         public IdentityUser? User { get; set; }
 
         public DateTime OrderDate { get; set; }
+        [DisplayFormat(DataFormatString = "{0:C}")]
+        public decimal OrderTotal { get; set; }
+
+        public ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace EcommerceApp.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace EcommerceApp.Models
 {
     public class Product
     {
@@ -9,6 +11,7 @@
 
         public string ProductName { get; set; }
         public DateTime ProductDate { get; set; }
+        [DisplayFormat(DataFormatString = "{0:C}")]
         public decimal Price { get; set; }
         public string? Description { get; set; }
         public string? ImageName { get; set; }

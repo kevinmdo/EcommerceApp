@@ -67,6 +67,9 @@ namespace EcommerceApp.Data.Migrations
                     b.Property<DateTime>("OrderDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<decimal>("OrderTotal")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
@@ -88,6 +91,9 @@ namespace EcommerceApp.Data.Migrations
 
                     b.Property<int>("OrderId")
                         .HasColumnType("int");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("ProductId")
                         .HasColumnType("int");
@@ -145,7 +151,7 @@ namespace EcommerceApp.Data.Migrations
                             Description = "It’s a Family Game Night staple! Players buy, sell, dream, and scheme their way to riches with the Monopoly board game!",
                             ImageName = "monopoly.webp",
                             Price = 20m,
-                            ProductDate = new DateTime(2025, 3, 29, 14, 1, 41, 311, DateTimeKind.Local).AddTicks(5103),
+                            ProductDate = new DateTime(2025, 4, 19, 17, 29, 15, 118, DateTimeKind.Local).AddTicks(3175),
                             ProductName = "Monopoly"
                         },
                         new
@@ -155,7 +161,7 @@ namespace EcommerceApp.Data.Migrations
                             Description = "UNO is the classic and beloved card game that’s easy to pick up and impossible to put down!",
                             ImageName = "uno.webp",
                             Price = 5.99m,
-                            ProductDate = new DateTime(2025, 3, 29, 14, 1, 41, 311, DateTimeKind.Local).AddTicks(5136),
+                            ProductDate = new DateTime(2025, 4, 19, 17, 29, 15, 118, DateTimeKind.Local).AddTicks(3211),
                             ProductName = "Uno"
                         },
                         new
@@ -165,7 +171,7 @@ namespace EcommerceApp.Data.Migrations
                             Description = "In this 1000-piece challenge, vibrant hues dance across each piece, creating a mesmerizing mandala that captivates and delights.",
                             ImageName = "mirage.webp",
                             Price = 15.25m,
-                            ProductDate = new DateTime(2025, 3, 29, 14, 1, 41, 311, DateTimeKind.Local).AddTicks(5143),
+                            ProductDate = new DateTime(2025, 4, 19, 17, 29, 15, 118, DateTimeKind.Local).AddTicks(3214),
                             ProductName = "Rainbow Mandala Mirage - 1000 Piece Jigsaw Puzzle"
                         });
                 });
@@ -386,7 +392,7 @@ namespace EcommerceApp.Data.Migrations
             modelBuilder.Entity("EcommerceApp.Models.OrderDetail", b =>
                 {
                     b.HasOne("EcommerceApp.Models.Order", "Order")
-                        .WithMany()
+                        .WithMany("OrderDetails")
                         .HasForeignKey("OrderId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -462,6 +468,11 @@ namespace EcommerceApp.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("EcommerceApp.Models.Order", b =>
+                {
+                    b.Navigation("OrderDetails");
                 });
 #pragma warning restore 612, 618
         }

@@ -7,16 +7,19 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using EcommerceApp.Data;
 using EcommerceApp.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace EcommerceApp.Controllers
 {
     public class OrdersController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public OrdersController(ApplicationDbContext context)
+        public OrdersController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: Orders
@@ -159,6 +162,57 @@ namespace EcommerceApp.Controllers
         private bool OrderExists(int id)
         {
             return _context.Orders.Any(e => e.OrderId == id);
+        }
+
+        public async Task<IActionResult> Order()
+        {
+            string userId = _userManager.GetUserId(User);
+
+            Cart cart = HttpContext.Session.Get<Cart>("cart");
+            Order order = new Order
+            {
+                UserId = userId,
+                OrderDate = DateTime.Now,
+                OrderTotal = cart.CalculateTotal()
+            };
+            _context.Orders.Add(order);
+            await _context.SaveChangesAsync();
+
+            foreach (CartItem cartItem in cart.CartItems)
+            {
+                OrderDetail orderDetail = new OrderDetail
+                {
+                    OrderId = order.OrderId,
+                    ProductId = cartItem.Product.ProductId,
+                    Quantity = cartItem.Quantity,
+                    Price = cartItem.Product.Price
+                };
+                _context.Add(orderDetail);
+            }
+            await _context.SaveChangesAsync();
+
+            HttpContext.Session.Set<Cart>("cart", new Cart());
+
+            return RedirectToAction("OrderHistory");
+        }
+
+        public async Task<IActionResult> OrderHistory()
+        {
+            string userId = _userManager.GetUserId(User);
+
+            var orders = _context.Orders.Include(o => o.User).Where(o => o.UserId == userId);
+            return View(orders);
+        }
+
+        public async Task<IActionResult> OrderDetails(int id)
+        {
+            var order = await _context.Orders
+                .Include(o => o.User)
+                .Include(o => o.OrderDetails)
+                .ThenInclude(od => od.Product)
+                .FirstOrDefaultAsync(o => o.OrderId == id);
+
+            return View(order);
         }
     }
 }
