@@ -17,5 +17,6 @@ namespace EcommerceApp.Models
         public string? ImageName { get; set; }
 
         public string ImagePath => "~/images/" + ImageName;
+        public ICollection<Review> Reviews { get; set; } = new List<Review>();
     }
 }

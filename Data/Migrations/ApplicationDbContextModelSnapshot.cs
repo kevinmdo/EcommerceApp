@@ -151,7 +151,7 @@ namespace EcommerceApp.Data.Migrations
                             Description = "It’s a Family Game Night staple! Players buy, sell, dream, and scheme their way to riches with the Monopoly board game!",
                             ImageName = "monopoly.webp",
                             Price = 20m,
-                            ProductDate = new DateTime(2025, 4, 19, 17, 29, 15, 118, DateTimeKind.Local).AddTicks(3175),
+                            ProductDate = new DateTime(2025, 4, 19, 19, 49, 25, 525, DateTimeKind.Local).AddTicks(8292),
                             ProductName = "Monopoly"
                         },
                         new
@@ -161,7 +161,7 @@ namespace EcommerceApp.Data.Migrations
                             Description = "UNO is the classic and beloved card game that’s easy to pick up and impossible to put down!",
                             ImageName = "uno.webp",
                             Price = 5.99m,
-                            ProductDate = new DateTime(2025, 4, 19, 17, 29, 15, 118, DateTimeKind.Local).AddTicks(3211),
+                            ProductDate = new DateTime(2025, 4, 19, 19, 49, 25, 525, DateTimeKind.Local).AddTicks(8337),
                             ProductName = "Uno"
                         },
                         new
@@ -171,9 +171,47 @@ namespace EcommerceApp.Data.Migrations
                             Description = "In this 1000-piece challenge, vibrant hues dance across each piece, creating a mesmerizing mandala that captivates and delights.",
                             ImageName = "mirage.webp",
                             Price = 15.25m,
-                            ProductDate = new DateTime(2025, 4, 19, 17, 29, 15, 118, DateTimeKind.Local).AddTicks(3214),
+                            ProductDate = new DateTime(2025, 4, 19, 19, 49, 25, 525, DateTimeKind.Local).AddTicks(8339),
                             ProductName = "Rainbow Mandala Mirage - 1000 Piece Jigsaw Puzzle"
                         });
+                });
+
+            modelBuilder.Entity("EcommerceApp.Models.Review", b =>
+                {
+                    b.Property<int>("ReviewId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReviewId"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ReviewDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("ReviewId");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Reviews");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -417,6 +455,25 @@ namespace EcommerceApp.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("EcommerceApp.Models.Review", b =>
+                {
+                    b.HasOne("EcommerceApp.Models.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

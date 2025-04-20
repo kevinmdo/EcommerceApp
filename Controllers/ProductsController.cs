@@ -58,6 +58,7 @@ namespace EcommerceApp.Controllers
 
             var product = await _context.Products
                 .Include(p => p.Category)
+                .Include(p => p.Reviews)
                 .FirstOrDefaultAsync(m => m.ProductId == id);
             if (product == null)
             {
