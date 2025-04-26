@@ -58,8 +58,8 @@
     @foreach (var review in Model.Reviews)
     {
         <div>
-            <p>@review.Rating&#11088; <strong>@review.Title</strong></p>
-            <p class="text-secondary">@review.ReviewDate.ToString("MMMM d, yyyy")</p>
+            <p class="m-0">@review.Rating&#11088; <strong>@review.Title</strong></p>
+            <p class="text-secondary mt-0">@review.ReviewDate.ToString("MMMM d, yyyy")</p>
             <p>@review.Description</p>
             <hr />
         </div>

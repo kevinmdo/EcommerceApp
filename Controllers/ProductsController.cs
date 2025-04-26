@@ -23,7 +23,8 @@ namespace EcommerceApp.Controllers
         // GET: Products
         public async Task<IActionResult> Index(ProductViewModel productVM)
         {
-            IQueryable<Product> products = _context.Products.Include(p => p.Category);
+            IQueryable<Product> products = _context.Products.Include(p => p.Category).Include(p => p.Reviews);
+
             var categories = new SelectList(_context.Categories, "CategoryId", "CategoryName");
             
             if (productVM.SearchString != null)

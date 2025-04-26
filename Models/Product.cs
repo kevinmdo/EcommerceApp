@@ -17,6 +17,7 @@ namespace EcommerceApp.Models
         public string? ImageName { get; set; }
 
         public string ImagePath => "~/images/" + ImageName;
+        public double AverageRating => Reviews.Any() ? Reviews.Average(r => r.Rating) : 0;
         public ICollection<Review> Reviews { get; set; } = new List<Review>();
     }
 }
