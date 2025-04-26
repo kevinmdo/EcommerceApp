@@ -14,14 +14,16 @@ namespace EcommerceApp.Controllers
     public class ProductsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
-        public ProductsController(ApplicationDbContext context)
+        public ProductsController(ApplicationDbContext context, IWebHostEnvironment webHostEnvironment)
         {
             _context = context;
+            _webHostEnvironment = webHostEnvironment;
         }
 
         // GET: Products
-        public async Task<IActionResult> Index(ProductViewModel productVM)
+        public async Task<IActionResult> Index(ProductIndexViewModel productVM)
         {
             IQueryable<Product> products = _context.Products.Include(p => p.Category).Include(p => p.Reviews);
 
@@ -81,16 +83,35 @@ namespace EcommerceApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ProductId,CategoryId,ProductName,ProductDate,Price,Description,ImageName")] Product product)
+        public async Task<IActionResult> Create([Bind("CategoryId,ProductName,Price,Description,Image")] ProductViewModel productVM)
         {
             if (ModelState.IsValid)
             {
+                string? uniqueImageName = null;
+                if (productVM.Image != null)
+                {
+                    string uploadFolder = Path.Combine(_webHostEnvironment.WebRootPath, "images");
+                    uniqueImageName = Guid.NewGuid().ToString() + productVM.Image.FileName;
+                    string filePath = Path.Combine(uploadFolder, uniqueImageName);
+                    productVM.Image.CopyTo(new FileStream(filePath, FileMode.Create));
+                }
+
+                Product product = new Product
+                {
+                    CategoryId = productVM.CategoryId,
+                    ProductName = productVM.ProductName,
+                    ProductDate = DateTime.Now,
+                    Price = productVM.Price,
+                    Description = productVM.Description,
+                    ImageName = uniqueImageName
+                };
+
                 _context.Add(product);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
-            ViewData["CategoryId"] = new SelectList(_context.Categories, "CategoryId", "CategoryName", product.CategoryId);
-            return View(product);
+            ViewData["CategoryId"] = new SelectList(_context.Categories, "CategoryId", "CategoryName", productVM.CategoryId);
+            return View(productVM);
         }
 
         // GET: Products/Edit/5

@@ -1,14 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc.Rendering;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace EcommerceApp.Models
 {
     public class ProductViewModel
     {
-        public List<Product>? Products { get; set; }
-        public SelectList? Categories { get; set; }
-        public int? CategoryId { get; set; }
-        public decimal? MinPrice { get; set; }
-        public decimal? MaxPrice { get; set; }
-        public string? SearchString { get; set; }
+        public int CategoryId { get; set; }
+        public Category? Category { get; set; }
+
+        public string ProductName { get; set; }
+        [DisplayFormat(DataFormatString = "{0:C}")]
+        public decimal Price { get; set; }
+        public string? Description { get; set; }
+        public IFormFile? Image { get; set; }
     }
 }
