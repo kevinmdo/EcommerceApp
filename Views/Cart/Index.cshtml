@@ -1,39 +1,37 @@
 ﻿@model Cart
 
 <h1>Cart</h1>
+<hr />
 
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>Product</th>
-            <th>Quantity</th>
-            <th>Price</th>
-            <th></th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var cartItem in Model.CartItems)
-        {
-            <tr>
-                <td class="text-left">@cartItem.Product.ProductName</td>
-                <td class="text-center">
-                    <a asp-action="SubtractQuantity" asp-route-id="@cartItem.Product.ProductId" class="btn btn-primary btn-sm">-</a>
-                    @cartItem.Quantity
-                    <a asp-action="AddCartItem" asp-route-id="@cartItem.Product.ProductId" class="btn btn-primary btn-sm">+</a>
-                </td>
-                <td class="text-right">@cartItem.Product.Price.ToString("c")</td>
-                <td>
-                    <img src="@cartItem.Product.ImagePath" width="60" asp-append-version />
-                </td>
-                <td>
-                    <a asp-action="RemoveCartItem" asp-route-id="@cartItem.Product.ProductId">Remove</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="col">
+    @foreach (var cartItem in Model.CartItems)
+    {
+        <div class="row">
+            <div class="col-md-auto">
+                <img src="@cartItem.Product.ImagePath" width="175" asp-append-version />
+            </div>
+            <div class="col">
+                <p class="fs-3 mb-1">@cartItem.Product.ProductName</p>
+                <h3>@cartItem.Product.Price.ToString("c")</h3>
+                <div class="border rounded-pill d-inline-block p-1 mt-2">
+                    <a asp-action="SubtractQuantity" asp-route-id="@cartItem.Product.ProductId" class="me-4"><i class="bi bi-dash-lg"></i></a>
+                    <span>@cartItem.Quantity</span>
+                    <a asp-action="AddCartItem" asp-route-id="@cartItem.Product.ProductId" class="ms-4"><i class="bi bi-plus-lg"></i></a>
+                </div>
+                <p class="mt-2"><a asp-action="RemoveCartItem" asp-route-id="@cartItem.Product.ProductId">Remove</a></p>
+            </div>
+        </div>
+        <hr />
+    }
+</div>
 
-<p>Order Total: @Model.CalculateTotal().ToString("c")</p>
+@if (Model.CartItems.Count > 0)
+{
+    <h3>Order Total: @Model.CalculateTotal().ToString("c")</h3>
 
-<a asp-controller="Orders" asp-action="Order" class="btn btn-primary">Order</a>
+    <a asp-controller="Orders" asp-action="Order" class="btn btn-primary">Order</a>
+}
+else
+{
+    <p>Your cart is empty.</p>
+}

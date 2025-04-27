@@ -25,7 +25,7 @@ namespace EcommerceApp.Controllers
             cart.AddCartItem(product);
             SaveCart(cart);
 
-            return View("Index", cart);
+            return RedirectToAction("Index");
         }
 
         public IActionResult RemoveCartItem(int id)
@@ -35,7 +35,7 @@ namespace EcommerceApp.Controllers
             cart.RemoveCartItem(product);
             SaveCart(cart);
 
-            return View("Index", cart);
+            return RedirectToAction("Index");
         }
 
         public IActionResult SubtractQuantity(int id)
@@ -45,7 +45,7 @@ namespace EcommerceApp.Controllers
             cart.UpdateQuantity(product, -1);
             SaveCart(cart);
 
-            return View("Index", cart);
+            return RedirectToAction("Index");
         }
 
         public Cart GetCart() => HttpContext.Session.Get<Cart>("cart") ?? new Cart();
