@@ -27,7 +27,7 @@
 
 @if (Model.CartItems.Count > 0)
 {
-    <h3>Order Total: @Model.CalculateTotal().ToString("c")</h3>
+    <h4>Total: @Model.CalculateTotal().ToString("c")</h4>
 
     <a asp-controller="Orders" asp-action="Order" class="btn btn-primary">Order</a>
 }

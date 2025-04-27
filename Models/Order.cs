@@ -10,6 +10,7 @@ namespace EcommerceApp.Models
         public string UserId { get; set; }
         public IdentityUser? User { get; set; }
 
+        [DisplayFormat(DataFormatString = "{0:d}")]
         public DateTime OrderDate { get; set; }
         [DisplayFormat(DataFormatString = "{0:C}")]
         public decimal OrderTotal { get; set; }

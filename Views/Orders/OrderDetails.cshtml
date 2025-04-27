@@ -2,28 +2,28 @@
 
 <h1>Order Details</h1>
 
-<table class="table table-bordered table-striped">
+<table class="table">
     <thead>
         <tr>
-            <th>Product</th>
-            <th>Quantity</th>
-            <th>Price</th>
             <th></th>
+            <th>Product</th>
+            <th class="text-center">Quantity</th>
+            <th class="text-center">Price</th>
         </tr>
     </thead>
     <tbody>
         @foreach (var orderDetail in Model.OrderDetails)
         {
             <tr>
-                <td class="text-left">@orderDetail.Product.ProductName</td>
-                <td class="text-center">@orderDetail.Quantity</td>
-                <td class="text-right">@orderDetail.Price.ToString("c")</td>
                 <td>
-                    <img src="@orderDetail.Product.ImagePath" width="60" asp-append-version />
+                    <img src="@orderDetail.Product.ImagePath" width="100" asp-append-version />
                 </td>
+                <td>@orderDetail.Product.ProductName</td>
+                <td class="text-center">@orderDetail.Quantity</td>
+                <td class="text-center">@orderDetail.Price.ToString("c")</td>
             </tr>
         }
     </tbody>
 </table>
 
-<p>Order Total: @Model.OrderTotal.ToString("c")</p>
+<h4 class="text-end">Total: @Model.OrderTotal.ToString("c")</h4>

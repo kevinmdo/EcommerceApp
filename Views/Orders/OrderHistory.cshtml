@@ -5,12 +5,9 @@
 <table class="table">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.OrderDate)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.OrderTotal)
-            </th>
+            <th>Date</th>
+            <th>Total</th>
+            <th class="text-center">Items</th>
             <th></th>
         </tr>
     </thead>
@@ -24,6 +21,7 @@
                 <td>
                     @Html.DisplayFor(modelItem => item.OrderTotal)
                 </td>
+                <td class="text-center">@item.OrderDetails.Count()</td>
                 <td>
                     <a asp-action="OrderDetails" asp-route-id="@item.OrderId">Details</a>
                 </td>

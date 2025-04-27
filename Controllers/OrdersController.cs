@@ -200,7 +200,12 @@ namespace EcommerceApp.Controllers
         {
             string userId = _userManager.GetUserId(User);
 
-            var orders = _context.Orders.Include(o => o.User).Where(o => o.UserId == userId);
+            var orders = _context.Orders
+                .Include(o => o.User)
+                .Include(o => o.OrderDetails)
+                .Where(o => o.UserId == userId)
+                .OrderByDescending(o => o.OrderDate);
+
             return View(orders);
         }
 
