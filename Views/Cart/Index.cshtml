@@ -3,27 +3,25 @@
 <h1>Cart</h1>
 <hr />
 
-<div class="col">
-    @foreach (var cartItem in Model.CartItems)
-    {
-        <div class="row">
-            <div class="col-md-auto">
-                <img src="@cartItem.Product.ImagePath" width="175" asp-append-version />
-            </div>
-            <div class="col">
-                <p class="fs-3 mb-1">@cartItem.Product.ProductName</p>
-                <h3>@cartItem.Product.Price.ToString("c")</h3>
-                <div class="border rounded-pill d-inline-block p-1 mt-2">
-                    <a asp-action="SubtractQuantity" asp-route-id="@cartItem.Product.ProductId" class="me-4"><i class="bi bi-dash-lg"></i></a>
-                    <span>@cartItem.Quantity</span>
-                    <a asp-action="AddCartItem" asp-route-id="@cartItem.Product.ProductId" class="ms-4"><i class="bi bi-plus-lg"></i></a>
-                </div>
-                <p class="mt-2"><a asp-action="RemoveCartItem" asp-route-id="@cartItem.Product.ProductId">Remove</a></p>
-            </div>
+@foreach (var cartItem in Model.CartItems)
+{
+    <div class="row">
+        <div class="col-md-auto">
+            <img src="@cartItem.Product.ImagePath" width="175" asp-append-version />
         </div>
-        <hr />
-    }
-</div>
+        <div class="col">
+            <p class="fs-3 mb-1">@cartItem.Product.ProductName</p>
+            <h3>@cartItem.Product.Price.ToString("c")</h3>
+            <div class="border rounded-pill d-inline-block p-1 mt-2">
+                <a asp-action="SubtractQuantity" asp-route-id="@cartItem.Product.ProductId" class="me-4"><i class="bi bi-dash-lg"></i></a>
+                <span>@cartItem.Quantity</span>
+                <a asp-action="AddCartItem" asp-route-id="@cartItem.Product.ProductId" class="ms-4"><i class="bi bi-plus-lg"></i></a>
+            </div>
+            <p class="mt-2"><a asp-action="RemoveCartItem" asp-route-id="@cartItem.Product.ProductId">Remove</a></p>
+        </div>
+    </div>
+    <hr />
+}
 
 @if (Model.CartItems.Count > 0)
 {
